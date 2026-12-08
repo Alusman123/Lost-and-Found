@@ -69,6 +69,12 @@ abstract class Item implements Claimable {
 		System.out.println("--------------------------");
 	}
 
+	// C3 M1 | 03 Method Overloading
+	public void displayInfo(int number) {
+		System.out.println(number + ". " + name);
+	}
+}
+
 // ===== MAIN CLASS =====
 // C1 M1: starter main only prints "Lost and Found system ready."
 
