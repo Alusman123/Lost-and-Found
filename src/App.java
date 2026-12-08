@@ -53,6 +53,22 @@ abstract class Item implements Claimable {
 		this.claimed = claimed;
 	}
 
+	// C2 M1 | 02 Static: static method
+	public static int getItemCount() {
+		return ItemCount;
+	}
+
+	// C2 M1 | 01 Designing Methods
+	public void displayInfo() {
+		System.out.println("--------------------------");
+		System.out.println("Item ID  : " + id);
+		System.out.println("Category : " + getCategory());
+		System.out.println("Name     : " + name);
+		System.out.println("Location : " + location);
+		System.out.println("Details  : " + details);
+		System.out.println("--------------------------");
+	}
+
 // ===== MAIN CLASS =====
 // C1 M1: starter main only prints "Lost and Found system ready."
 
