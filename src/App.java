@@ -55,7 +55,7 @@ abstract class Item implements Claimable {
 
 	// C2 M1 | 02 Static: static method
 	public static int getItemCount() {
-		return ItemCount;
+		return itemCount;
 	}
 
 	// C2 M1 | 01 Designing Methods
