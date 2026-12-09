@@ -126,10 +126,28 @@ class OtherItem extends Item {
 	}
 }
 
+// C6 M2
+class Gadget extends Item {
+	public Gadget(String name, String location, String details) {
+		super(name, location, details);
+	}
+
+	@Override
+	public String getCategory() {
+		return "Gadget";
+	}
+
+	// C6 M2 | only Gadget has this (used for downcasting)
+	public void showTip() {
+		System.out.println("Tip: bring a receipt or serial number as proof of ownership.");
+	}
+}
+
+
 // ===== MAIN CLASS =====
 // C1 M1: starter main only prints "Lost and Found system ready."
 
-public class Main {
+public class App {
 
 	private static final Scanner scanner = new Scanner(System.in);
 
