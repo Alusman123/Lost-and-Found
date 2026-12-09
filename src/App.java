@@ -160,3 +160,47 @@ public class App {
 
 	// 09 Polymorphism: upcasting (list of Item holds Clothes, Gadget, etc.)
 	private static final ArrayList<Item> inventory = new ArrayList<>();
+
+	// C7 | M3
+  	// Menu Loop and Input Helpers
+ 	
+	public static void main(String[] args) {
+    boolean running = true;
+
+    	while (running) {
+    	 System.out.println("\n=== LOST AND FOUND ===");
+     	 System.out.println("1 - Insert");
+     	 System.out.println("2 - Retrieve");
+    	 System.out.println("3 - End");
+
+            int choice = readInt("Enter choice: ", 1, 3);
+
+            switch (choice) {
+                case 1 -> insertItem();
+                case 2 -> retrieveItem();
+                default -> running = false;
+            }
+        }
+
+        System.out.println("Total items recorded: " + Item.getItemCount());
+    }
+     // C7 M3 | Input helper
+		private static int readInt(String prompt, int min, int max) {
+		while (true) {
+			System.out.print(prompt);
+			try {
+				int value = Integer.parseInt(scanner.nextLine().trim());
+				if (value >= min && value <= max) {
+					return value;
+				}
+			} catch (NumberFormatException e) {
+				// not a number, ask again
+			}
+			System.out.println("Please enter a number from " + min + " to " + max + ".");
+		}
+	}
+    // C7 M3 | Input helper
+	private static String readText(String prompt) {
+		System.out.print(prompt);
+		return scanner.nextLine().trim();
+	}
