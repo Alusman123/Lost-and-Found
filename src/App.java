@@ -161,9 +161,10 @@ public class App {
 	// 09 Polymorphism: upcasting (list of Item holds Clothes, Gadget, etc.)
 	private static final ArrayList<Item> inventory = new ArrayList<>();
 
+    // ===== MEMBER 3 | 01 Designing Methods, 02 Static, 03 Method Overloading =====
 	// C7 | M3
   	// Menu Loop and Input Helpers
- 	
+	
 	public static void main(String[] args) {
     boolean running = true;
 
@@ -204,3 +205,49 @@ public class App {
 		System.out.print(prompt);
 		return scanner.nextLine().trim();
 	}
+	
+	// ===== C8 M3 | Working Insert | 08 Interfaces, 09 Polymorphism =====
+
+    private static void insertItem() {
+        if (inventory.size() >= Claimable.MAX_ITEMS) {
+            System.out.println("The list is full.");
+            return;
+        }
+
+        int category = chooseCategory();
+        String name = readText("Item name: ");
+        String location = readText("Where was it found? ");
+        String details = readText("Details (color, brand, owner, etc.): ");
+
+        // 09 Polymorphism: Upcasting
+        Item item = switch (category) {
+            case 1 -> new Clothes(name, location, details);
+            case 2 -> new IDCard(name, location, details);
+            case 3 -> new SchoolSupply(name, location, details);
+            case 4 -> new Gadget(name, location, details);
+            default -> new OtherItem(name, location, details);
+        };
+
+        inventory.add(item);
+        System.out.println("Item saved! ID: " + item.getId());
+
+        if (askPickup("Turn over the item to the Lost and Found Office now?")) {
+            System.out.println("Proceed to the Lost and Found Office.");
+        }
+    }
+
+    // C8 M3 | Category helper
+    private static int chooseCategory() {
+        System.out.println("Categories: 1 - Clothes, 2 - IDs, "
+                + "3 - School Supplies, 4 - Gadget, 5 - Others");
+
+        return readInt("Enter category: ", 1, 5);
+    }
+
+    // C8 M3 | Boolean helper
+    private static boolean askPickup(String question) {
+        System.out.println(question + " 1 - Yes, 2 - No");
+
+        return readInt("Enter choice: ", 1, 2) == 1;
+    }
+
