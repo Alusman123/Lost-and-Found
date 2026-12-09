@@ -250,4 +250,66 @@ public class App {
 
         return readInt("Enter choice: ", 1, 2) == 1;
     }
+    
+	// ===== C9 M3 | Working Retrieve | 03 Method Overloading, 05 Encapsulation, 09 Polymorphism =====
+    
+    
+    private static void retrieveItem() {
+        int category = chooseCategory();
+        String categoryName = getCategoryName(category);
 
+        ArrayList<Item> matches = new ArrayList<>();
+
+        for (int i = 0; i < inventory.size(); i++) {
+            Item current = inventory.get(i);
+
+            if (current.getCategory().equals(categoryName)
+                    && !current.isClaimed()) {
+                matches.add(current);
+            }
+        }
+
+        if (matches.isEmpty()) {
+            System.out.println("No items found under "
+                    + categoryName + ".");
+            return;
+        }
+
+        for (int i = 0; i < matches.size(); i++) {
+            matches.get(i).displayInfo(i + 1);
+        }
+
+        int picked = readInt(
+                "Select item number: ", 1, matches.size());
+
+        Item selected = matches.get(picked - 1);
+
+        selected.displayInfo();
+
+        // 09 Polymorphism: Downcasting
+        if (selected instanceof Gadget g) {
+            g.showTip();
+        }
+
+        if (askPickup("Will you pick up this item?")) {
+            selected.setClaimed(true);
+
+            System.out.println("Proceed to the Lost and Found Office.");
+        }
+    }
+
+    // C9 M3 | Category name helper
+    private static String getCategoryName(int category) {
+        String[] names = {
+            "Clothes",
+            "IDs",
+            "School Supplies",
+            "Gadget",
+            "Others"
+        };
+
+        return names[category - 1];
+    }
+
+    
+}
