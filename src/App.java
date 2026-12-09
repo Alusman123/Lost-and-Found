@@ -5,6 +5,13 @@ import java.util.Scanner;
 
 // ===== MEMBER 1 =====
 
+// C1 M1 | Handout 08 Interfaces
+interface Claimable {
+	int MAX_ITEMS = 50;
+	boolean isClaimed();
+	void setClaimed(boolean claimed);
+}
+
 // C1 M1 | Handouts 07 Abstract Classes, 08 Interfaces (implements)
 abstract class Item implements Claimable {
 
